@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNICEF and UNHCR Aid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #eaf4fc;
+      color: #333;
+    }
+    header {
+      background-color: #004080;
+      padding: 20px;
+      color: white;
+      text-align: center;
+    }
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      padding: 40px;
+    }
+    h2 {
+      text-align: center;
+      color: #004080;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #bbb;
+      border-radius: 6px;
+    }
+    button {
+      background-color: #004080;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #0066cc;
+    }
+    .btns {
+      display: flex;
+      justify-content: space-between;
+    }
+    .hidden {
+      display: none;
+    }
+    .contact {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #f0f8ff;
+      border-left: 6px solid #004080;
+      border-radius: 6px;
+    }
+    .contact h3 {
+      margin-top: 0;
+    }
+    .contact-icons i {
+      margin-right: 10px;
+    }
+    .result {
+      background: #e6ffe6;
+      border-left: 6px solid green;
+      padding: 20px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>UNICEF and UNHCR Aid Application</h1>
+    <p>Helping people around the world affected by disasters and supporting those who wish to invest in their future.</p>
+  </header>
+
+  <div class="container">
+    <form id="aidForm">
+      <div id="step1">
+        <h2>Step 1: Personal Information</h2>
+        <label>Full Name</label>
+        <input type="text" required>
+        <label>Email Address</label>
+        <input type="email" id="email" required>
+        <label>Phone Number</label>
+        <input type="tel" required>
+        <label>Upload ID</label>
+        <input type="file" accept=".jpg,.jpeg,.png,.pdf" required>
+        <label>Upload Selfie</label>
+        <input type="file" accept=".jpg,.jpeg,.png" required>
+        <div class="btns">
+          <span></span>
+          <button type="button" onclick="nextStep(2)">Continue</button>
+        </div>
+      </div>
+
+      <div id="step2" class="hidden">
+        <h2>Step 2: Location & Demographics</h2>
+        <label>Country</label>
+        <input list="countries" name="country" required>
+        <datalist id="countries">
+          <option value="Kenya">
+          <option value="Nigeria">
+          <option value="Uganda">
+          <option value="Ghana">
+          <option value="Tanzania">
+          <option value="Zambia">
+          <option value="South Africa">
+          <option value="Rwanda">
+          <option value="Ethiopia">
+          <option value="India">
+        </datalist>
+        <label>Address</label>
+        <input type="text" required>
+        <label>Date of Birth</label>
+        <input type="date" required>
+        <label>Age</label>
+        <input type="number" required>
+        <label>Marital Status</label>
+        <select required>
+          <option>Single</option>
+          <option>Married</option>
+          <option>Divorced</option>
+          <option>Widowed</option>
+        </select>
+        <label>Gender</label>
+        <select required>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+        <label>Employment Status</label>
+        <select required>
+          <option>Employed</option>
+          <option>Unemployed</option>
+          <option>Self-employed</option>
+        </select>
+        <label>Number of Children</label>
+        <input type="number" required>
+        <label>Age of Youngest Child</label>
+        <input type="number" required>
+        <div class="btns">
+          <button type="button" onclick="prevStep(1)">Back</button>
+          <button type="button" onclick="nextStep(3)">Continue</button>
+        </div>
+      </div>
+
+      <div id="step3" class="hidden">
+        <h2>Step 3: Financial Details</h2>
+        <label>Monthly Income (USD)</label>
+        <input type="number" id="monthlyIncome" required>
+        <label>Annual Income (USD)</label>
+        <input type="number" id="annualIncome" required>
+        <label>Occupation</label>
+        <input type="text" required>
+        <label>Job Rank</label>
+        <input type="text" required>
+        <label>Value of Assets</label>
+        <input type="number" required>
+        <label>Why are you applying for Aid/Investment/Loan?</label>
+        <textarea rows="4" required></textarea>
+        <div class="btns">
+          <button type="button" onclick="prevStep(2)">Back</button>
+          <button type="button" onclick="nextStep(4)">Continue</button>
+        </div>
+      </div>
+
+      <div id="step4" class="hidden">
+        <h2>Step 4: Choose Payment Method</h2>
+        <label>Preferred Method to Receive Funds</label>
+        <select required>
+          <option>Bank Transfer</option>
+          <option>Crypto Wallet</option>
+          <option>Mobile Money</option>
+        </select>
+        <label>Re-enter Monthly Income</label>
+        <input type="number" id="recheckIncome" required>
+        <div class="btns">
+          <button type="button" onclick="prevStep(3)">Back</button>
+          <button type="button" onclick="nextStep(5)">Check Eligibility</button>
+        </div>
+      </div>
+
+      <div id="step5" class="hidden">
+        <h2>Step 5: Eligibility</h2>
+        <div id="eligibilityResult" class="result"></div>
+        <div class="btns">
+          <button type="button" onclick="prevStep(4)">Back</button>
+          <button type="button" onclick="nextStep(6)">Apply</button>
+        </div>
+      </div>
+
+      <div id="step6" class="hidden">
+        <h2>Step 6: Facilitation Fee</h2>
+        <p>A 4% facilitation fee is required to process your aid application.</p>
+        <div class="contact">
+          <h3><i class="fas fa-info-circle"></i> Contact Us to Pay the Fee:</h3>
+          <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/254714833011">+254714833011</a></p>
+          <p><i class="fab fa-telegram"></i> <a href="https://t.me/smithjay23">@smithjay23</a></p>
+          <p><i class="fas fa-envelope"></i> <a href="mailto:unicefaid140@gmail.com">unicefaid140@gmail.com</a></p>
+        </div>
+        <label>Re-enter Email to Confirm</label>
+        <input type="email" required>
+        <div class="btns">
+          <button type="button" onclick="prevStep(5)">Back</button>
+          <button type="submit">Submit Application</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    let currentStep = 1;
+    function nextStep(step) {
+      document.getElementById(`step${currentStep}`).classList.add('hidden');
+      document.getElementById(`step${step}`).classList.remove('hidden');
+      currentStep = step;
+
+      if (step === 5) {
+        const income = parseFloat(document.getElementById('recheckIncome').value);
+        const result = document.getElementById('eligibilityResult');
+        if (income >= 100) {
+          const aid = income * 1.65;
+          const fee = aid * 0.04;
+          result.innerHTML = `<strong>Eligible!</strong><br>You qualify for <strong>$${aid.toFixed(2)}</strong> aid.<br>Facilitation Fee: <strong>$${fee.toFixed(2)}</strong>`;
+        } else {
+          result.innerHTML = `<strong>Sorry,</strong> income must be above $100 to qualify.`;
+        }
+      }
+    }
+
+    function prevStep(step) {
+      document.getElementById(`step${currentStep}`).classList.add('hidden');
+      document.getElementById(`step${step}`).classList.remove('hidden');
+      currentStep = step;
+    }
+
+    document.getElementById('aidForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const applicationID = 'UNICEF-' + Math.floor(100000 + Math.random() * 900000);
+      alert(`Application Complete! Your Application ID is: ${applicationID}`);
+    });
+  </script>
+</body>
+</html>
